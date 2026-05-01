@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Smart Energy Analyzer</title>
+
+<link rel="stylesheet" href="style.css">
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+</head>
+
+<body>
+
+<header>
+  <h1>⚡ Smart Energy Consumption Analyzer</h1>
+</header>
+
+<div class="container">
+
+  <!-- Summary -->
+  <div class="summary">
+    <div class="box">
+      <h2 id="totalUnits">0</h2>
+      <p>kWh/day</p>
+    </div>
+
+    <div class="box">
+      <h2 id="monthlyCost">₹0</h2>
+      <p>Monthly Cost</p>
+    </div>
+
+    <div class="box">
+      <h2 id="highUsage">-</h2>
+      <p>Top Appliance</p>
+    </div>
+  </div>
+
+  <!-- Input -->
+  <div class="input-section">
+    <input id="name" placeholder="Appliance Name">
+    <input id="power" type="number" placeholder="Power (Watts)">
+    <input id="hours" type="number" placeholder="Hours/day">
+    <button onclick="addAppliance()">Add Appliance</button>
+  </div>
+
+  <!-- Table -->
+  <table>
+    <thead>
+      <tr>
+        <th>Name</th>
+        <th>Power</th>
+        <th>Hours</th>
+        <th>Energy</th>
+        <th>Action</th>
+      </tr>
+    </thead>
+    <tbody id="applianceList"></tbody>
+  </table>
+
+  <!-- Insights -->
+  <div class="insights">
+    <h3>Smart Insights</h3>
+    <ul id="tips"></ul>
+  </div>
+
+  <!-- Charts -->
+  <div class="charts">
+
+    <div class="chart-box">
+      <h3>Energy Comparison</h3>
+      <canvas id="barChart"></canvas>
+    </div>
+
+    <div class="chart-box">
+      <h3>Energy Distribution</h3>
+      <canvas id="pieChart"></canvas>
+    </div>
+
+  </div>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
